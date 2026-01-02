@@ -1,0 +1,53 @@
+﻿@model ArtGallery.Models.EnquiryDTO
+@{
+    ViewBag.Title = "EnquiryForm";
+    Layout = "~/Views/Shared/_Client.cshtml";
+}
+
+@using (Html.BeginForm("EnquiryForm", "Enquiry", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="container py-5">
+
+        <h2 class="text-center fw-bold mb-4">Enquiry</h2>
+
+        <div class="col-md-8 mx-auto">
+            <div class="row">
+                @Html.TextBoxFor(m => m.Name, new { placeholder = "Name", @class = "form-control my-input mb-3" })
+
+                @Html.TextBoxFor(m => m.Email, new { placeholder = "Email", Type = "email", @class = "form-control my-input mb-3" })
+
+                @Html.TextBoxFor(m => m.Mobile, new { placeholder = "Mobile Number", Type = "mobile", @class = "form-control my-input mb-3" })
+
+                @Html.TextAreaFor(m => m.Message, new { placeholder = "Message", rows = "4", @class = "form-control my-textarea mb-4" })
+                @if (Model != null)
+                {
+                    if (Model.ProductId != 0)
+                    {
+                        @Html.HiddenFor(m => m.ProductId)
+                    }
+
+                }
+
+            </div>
+
+
+            <button class="btn btn-dark w-100 py-2 fw-bold text-uppercase">
+                Send
+            </button>
+
+        </div>
+    </div>
+}
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/Enquiry/EnquiryForm";
+        }
+    </script>
+}
+

@@ -1,0 +1,135 @@
+﻿@model ArtGallery.Models.ProductDTO
+@{
+    ViewBag.Title = "ProductForm";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+@using (Html.BeginForm("ProductForm", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="container pt-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>ProductForm</h4>
+                        <a href="/Product/ProductList" class="btn btn-primary float-end">Product List</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6 my-3">
+
+                                <label class="form-label"> Product Title</label>
+                                @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                            </div>
+                            <div class="col-6 my-3">
+
+                                <label class="form-label">Image</label>
+                                @Html.TextBoxFor(m => m.ImgUpload, new { Type = "File", @class = "form-control" })
+
+                                @if (Model != null)
+                                {
+                                    if (!string.IsNullOrEmpty(Model.Photo))
+                                    {
+                                        <img height="100" width="100" src="@Url.Content(Model.Photo)" />
+                                        @Html.HiddenFor(m => m.Photo)
+                                    }
+                                }
+                            </div>
+                            <div class="row">
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label">Size</label>
+                                    @Html.TextBoxFor(m => m.Size, new { @class = "form-control" })
+                                </div>
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label">Artist</label>
+                                    @if (ViewData["ArtistList"] != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.ArtistId, ViewData["ArtistList"] as List<SelectListItem>, "-- Select Artist --", new { @class = "form-control", id = "dropDownArtist" })
+
+                                        if (Model != null)
+                                        {
+                                            @Html.HiddenFor(m => m.ArtistId, new { id = "hidDesId", name = "hidDesId" })
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label">ArtType</label>
+                                    @if (ViewData["ArtTypeList"] != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.ArtTypeId, ViewData["ArtTypeList"] as List<SelectListItem>, "-- Select ArtType --", new { @class = "form-control", id = "dropDownArtType" })
+
+                                        if (Model != null)
+                                        {
+                                            @Html.HiddenFor(m => m.ArtTypeId, new { id = "hidDesId", name = "hidDesId" })
+                                        }
+                                    }
+                                </div>
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label">ArtMedium</label>
+                                    @if (ViewData["ArtMediumList"] != null)
+                                    {
+                                        @Html.DropDownListFor(m => m.ArtMediumId, ViewData["ArtMediumList"] as List<SelectListItem>, "-- Select ArtMedium --", new { @class = "form-control", id = "DropDownArtMedium" })
+
+                                        if (Model != null)
+                                        {
+                                            @Html.HiddenFor(m => m.ArtMediumId, new { id = "hidDesId", name = "hidDesId" })
+                                        }
+                                    }
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label">SellingPrice</label>
+                                    @Html.TextBoxFor(m => m.SellingPrice, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6 my-3">
+
+                                    <label class="form-label"> Description </label>
+                                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-footer text-center">
+                        @if (Model != null)
+                        {
+                            <input type="submit" class="btn btn-primary" name="btn" value="Update" />
+
+                        }
+                        else
+                        {
+                            <input type="submit" class="btn btn-primary" name="btn" value="Submit" />
+
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/Product/ProductForm";
+        }
+    </script>
+}
+

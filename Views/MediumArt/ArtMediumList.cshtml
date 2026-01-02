@@ -1,0 +1,66 @@
+﻿@using ArtGallery.Entity.Model
+@{
+    ViewBag.Title = "ArtMediumList";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>ArtMediumList</h2>
+            <a class="btn btn-primary float-end" href="/MediumArt/MediumArtForm">Go To Form</a>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ArtMediumId</th>
+                        <th>ArtMedium</th>
+                       
+                        <th>CreateDate</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (@ViewData["ArtMediumList"] != null)
+                    {
+                        foreach (var item in ViewData["ArtMediumList"] as List<ArtMediumTbl>)
+                        {
+                            <tr>
+                                <td>@item.ArtMediumId</td>
+                                <th>@item.ArtMedium</th>
+
+                                <th>@item.CreateDate</th>
+
+
+                                <th><a href="@Url.Action("MediumArtForm/"+item.ArtMediumId,"MediumArt")" class="btn btn-success">Edit</a></th>
+                                <th><a onclick="return confirm('Are You Wont To Sure a Delete Data!')" href="@Url.Action("Delete/"+item.ArtMediumId,"MediumArt")" class="btn btn-danger">Delete</a></th>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/MediumArt/ArtMediumList";
+        }
+    </script>
+
+}

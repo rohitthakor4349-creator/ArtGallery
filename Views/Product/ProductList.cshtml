@@ -1,0 +1,83 @@
+﻿@using ArtGallery.Entity.Model
+@{
+    ViewBag.Title = "ProductList";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>ProductList</h2>
+            <a class="btn btn-primary float-end" href="/Product/ProductForm">Go To Form</a>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ProductId</th>
+                        <th>Title</th>
+                        <th>Photo</th>
+                        <th>Size</th>
+                        <th>ArtistId</th>
+                        <th>ArtTypeId</th>
+                        <th>ArtMediumId</th>
+                        <th>SellingPrice</th>
+
+                       
+                        <th>Edit</th>
+                        <th>Delete</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (@ViewData["ProductList"] != null)
+                    {
+                        foreach (var item in ViewData["ProductList"] as List<ProductTbl>)
+                        {
+                            <tr>
+                                <td>@item.ProductId</td>
+                                <td>@item.Title</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Photo))
+                                    {
+                                        <img height="100" width="100" src="@Url.Content(item.Photo)" />
+                                    }
+                                </td>
+                                <td>@item.Size</td>
+                                <td>@item.ArtistId</td>
+                                <th>@item.ArtTypeId</th>
+                                <th>@item.ArtMediumId</th>
+                                <th>@item.SellingPrice</th>
+                             
+
+
+
+                                <th><a href="@Url.Action("ProductForm/"+item.ProductId,"Product")" class="btn btn-success">Edit</a></th>
+                                <th><a onclick="return confirm('Are You Wont To Sure a Delete Data!')" href="@Url.Action("Delete/"+item.ProductId,"Product")" class="btn btn-danger">Delete</a></th>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/Product/ProductList";
+        }
+    </script>
+
+}

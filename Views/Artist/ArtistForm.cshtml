@@ -1,0 +1,54 @@
+﻿@model ArtGallery.Entity.Model.ArtistTbl
+@{
+    ViewBag.Title = "ArtistForm";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+@using (Html.BeginForm("ArtistForm", "Artist", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="container pt-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Artist From</h4>
+                        <a href="/Artist/ArtistList" class="btn btn-primary float-end">ArtistList</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="mt-3">
+                            <label class="form-label">ArtName</label>
+                            @Html.TextBoxFor(m => m.ArtistName, new { @class = "form-control" })
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Email</label>
+                            @Html.TextBoxFor(m => m.Email, new { Type = "email", @class = "form-control" })
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Mobile</label>
+                            @Html.TextBoxFor(m => m.Mobile, new { Type = "number", @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="card-footer text-center">
+                        <input type="submit" class="btn btn-primary" name="btn" value="Submit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+@section scripts
+{
+    <script>
+
+    var Qs = new URLSearchParams(window.location.search)
+
+    if (Qs.has("Message")) {
+        alert(Qs.get("Message"));
+        window.location.href = "/Artist/ArtistForm";
+    }
+    </script>
+
+}
+

@@ -1,0 +1,77 @@
+﻿
+@{
+    ViewBag.Title = "Homepage";
+    Layout = "~/Views/Shared/_Client.cshtml";
+}
+
+<!-- ====== Hero Slider ====== -->
+<div id="heroSlider" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/ArtImg/Slider.jpg" class="d-block w-100 hero-img" />
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Sort Art And Painting<br> For Your Choice</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="#" class="btn btn-pink">READ MORE</a>
+            </div>
+        </div>
+
+        <div class="carousel-item">
+            <img src="~/ArtImg/Slider1.jpg" class="d-block w-100 hero-img" />
+            <div class="carousel-caption d-none d-md-block"> 
+                <h2>Explore Luxury Art Collections</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="#" class="btn btn-pink">READ MORE</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="~/ArtImg/Slider3.jpg" class="d-block w-100 hero-img" />
+            <div class="carousel-caption d-none d-md-block">
+                <h2>Explore Luxury Art Collections</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <a href="#" class="btn btn-pink">READ MORE</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- ====== Best Products ====== -->
+<section class="products-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Best Products</h2>
+        <div class="row justify-content-center g-4">
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <img src="~/ArtImg/art1.jpg" class="prod-img" />
+                <p>Sculptures</p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <img src="~/ArtImg/art2.jpg" class="prod-img" />
+                <p>Painting</p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <img src="~/ArtImg/Art3.jpg" class="prod-img" />
+                <p>Street Art</p>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <img src="~/ArtImg/art4.jpg" class="prod-img" />
+                <p>Prints</p>
+            </div>
+
+
+
+        </div>
+    </div>
+</section>
+
+

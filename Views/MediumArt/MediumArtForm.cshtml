@@ -1,0 +1,57 @@
+﻿@model ArtGallery.Entity.Model.ArtMediumTbl
+@{
+    ViewBag.Title = "MediumArtForm";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+
+@using (Html.BeginForm("MediumArtForm", "MediumArt", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="container pt-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>ArtMedium</h4>
+                        <a href="/MediumArt/ArtMediumList" class="btn btn-primary float-end">ArtMediumList</a>
+                    </div>
+                    <div class="card-body">
+                        <label class="form-label">Art Medium Name</label>
+                        @Html.TextBoxFor(m => m.ArtMedium, new { @class = "form-control" })
+                    </div>
+                    <div class="card-footer text-center">
+                        @if (Model != null)
+                        {
+                            <input type="submit" class="btn btn-primary" name="btn" value="Update" />
+
+                        }
+                        else
+                        {
+                            <input type="submit" class="btn btn-primary" name="btn" value="Submit" />
+
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+        debugger
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+        window.location.href = "/MediumArt/MediumArtForm";
+    }
+    </script>
+
+}
+

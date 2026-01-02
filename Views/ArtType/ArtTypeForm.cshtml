@@ -1,0 +1,45 @@
+﻿
+@model ArtGallery.Models.ArtTypeDTO
+@{
+    ViewBag.Title = "ArtTypeForm";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+@using (Html.BeginForm("ArtTypeForm", "ArtType", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="container pt-5">
+        <div class="row d-flex justify-content-center">
+            <div class="col-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>ArtTypeForm</h4>
+                        <a href="/ArtType/ArtTypeList" class="btn btn-primary float-end">ArtTypeList</a>
+                    </div>
+                    <div class="card-body">
+                        <label class="form-label">ArtTypeName</label>
+                        @Html.TextBoxFor(m => m.ArtTypeName, new { @class = "form-control" })
+                    </div>
+                    <div class="card-footer text-center">
+                        <input type="submit" class="btn btn-primary" name="btn" value="Submit" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@section scripts
+{
+<script>
+
+    var Qs = new URLSearchParams(window.location.search)
+
+    if (Qs.has("Message")) {
+        alert(Qs.get("Message"));
+        window.location.href = "/ArtType/ArtTypeForm";
+    }
+ </script>
+
+}

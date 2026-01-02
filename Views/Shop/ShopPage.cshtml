@@ -1,0 +1,53 @@
+﻿@using ArtGallery.Entity.Model
+@{
+    ViewBag.Title = "ShopPage";
+    Layout = "~/Views/Shared/_Client.cshtml";
+}
+
+
+<div class="container py-5">
+    <div class="row d-flex">
+
+
+        @if (ViewData["GetProductData"] != null)
+        {
+            foreach (var item in ViewData["GetProductData"] as List<ProductTbl>)
+            {
+                <div class="col-4 mx-auto">
+
+                    <div class="product-card">
+                        <div class="product-img-box">
+
+                            <!-- New Label -->
+                            <span class="badge-new">New</span>
+
+                            <!-- Image -->
+                            @if (!string.IsNullOrEmpty(item.Photo))
+                            {
+                                <img src="@Url.Content(item.Photo)" class="img-fluid" alt="Product">
+                            }
+                            <!-- Hover Button -->
+                            <div class="hover-btn">
+                                <a href="@Url.Action("ProductDetail","Shop", new {ProductId = item.ProductId})"class="btn btn-dark px-4">VIEW DETAILS</a>
+                            </div>
+                        </div>
+
+                        <div class="p-3 text-center">
+                            <h6 class="fw-bold mt-2">@item.Title</h6>
+                            <a href="#" class="btn btn-success px-4 mt-2">ENQUIRY</a>
+                        </div>
+                    </div>
+                </div>
+
+            }
+
+        }
+
+
+
+
+
+    </div>
+  
+
+</div>

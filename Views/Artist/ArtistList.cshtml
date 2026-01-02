@@ -1,0 +1,70 @@
+﻿@using ArtGallery.Entity.Model
+@{
+    ViewBag.Title = "ArtistList";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>ArtistList</h2>
+            <a class="btn btn-primary float-end" href="/Artist/ArtistForm">Go To Form</a>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ArtistId</th>
+                        <th>Artistname</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>RegDate</th>
+
+                        <th>Edit</th>
+                        <th>Delete</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (@ViewData["ArtistList"] != null)
+                    {
+                        foreach (var item in ViewData["ArtistList"] as List<ArtistTbl>)
+                        {
+                            <tr>
+                                <td>@item.ArtistId</td>
+                                <th>@item.ArtistName</th>
+                                <th>@item.Email</th>
+                                <th>@item.Mobile</th>
+                                <th>@item.RegDate</th>
+
+
+
+                                <th><a href="@Url.Action("ArtistForm/"+item.ArtistId,"Artist")" class="btn btn-success">Edit</a></th>
+                                <th><a onclick="return confirm('Are You Wont To Sure a Delete Data!')" href="@Url.Action("Delete/"+item.ArtistId,"Artist")" class="btn btn-danger">Delete</a></th>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/Artist/ArtistForm";
+        }
+    </script>
+
+}

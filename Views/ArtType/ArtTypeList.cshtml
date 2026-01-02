@@ -1,0 +1,52 @@
+﻿@using ArtGallery.Entity.Model;
+@{
+    ViewBag.Title = "ArtTypeList";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>ArtTypeList</h2>
+            <a class="btn btn-primary float-end" href="/ArtType/ArtTypeForm">Go To Form</a>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ArtTypeId</th>
+                        <th>ArtTypeName</th>
+                        <th>IActive</th>
+                        <th>Create Art</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                       
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (@ViewData["ArtTypeList"] != null)
+                    {
+                        foreach (var item in ViewData["ArtTypeList"] as List<ArttypeTbl>)
+                        {
+                            <tr>
+                                <td>@item.ArttypeId</td>
+                                <th>@item.ArtTypeName</th>
+                                <th>@item.IsActive</th>
+                                <th>@item.CreateDate</th>
+                            
+
+                                <th><a href="@Url.Action("ArtTypeForm/"+item.ArttypeId,"ArtType")" class="btn btn-success">Edit</a></th>
+                                <th><a onclick="return confirm('Are You Wont To Sure a Delete Data!')" href="@Url.Action("Delete/"+item.ArttypeId,"ArtType")" class="btn btn-danger">Delete</a></th>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>

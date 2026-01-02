@@ -1,0 +1,79 @@
+﻿@using ArtGallery.Entity.Model
+@{
+    ViewBag.Title = "EnquiryListpage";
+    Layout = "~/Views/Shared/_Admin.cshtml";
+}
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>EnquiryList</h2>
+           
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>EnquiryId</th>
+                        <th>ProductId</th>
+                        <th>EnquiryNo</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Message</th>
+                        <th>IsActive</th>
+
+                        <th>EntryDate</th>
+                        <th>Delete</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (@ViewData["EnquiryList"] != null)
+                    {
+                        foreach (var item in ViewData["EnquiryList"] as List<EnquiryTbl>)
+                        {
+                            <tr>
+                                <td>@item.EnquiryId</td>
+                                <td>@item.ProductId</td>
+                                
+                                <td>@item.EnquiryNo</td>
+                                <td>@item.Name</td>
+                                <td>@item.Email</td>
+                                <td>@item.Mobile</td>
+                                <td>@item.Message</td>
+                                <td>@item.IsActive</td>
+                          
+                                <td>@item.EnquiryDate</td>
+
+
+
+                               
+                                <th><a onclick="return confirm('Are You Wont To Sure a Delete Data!')" href="@Url.Action("Delete/"+item.EnquiryId,"EnquiryList")" class="btn btn-danger">Delete</a></th>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+@section scripts
+{
+    <script>
+
+        var Qs = new URLSearchParams(window.location.search)
+
+        if (Qs.has("Message")) {
+            alert(Qs.get("Message"));
+            window.location.href = "/Product/ProductList";
+        }
+    </script>
+
+}

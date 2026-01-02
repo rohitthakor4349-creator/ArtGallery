@@ -1,0 +1,62 @@
+﻿@using ArtGallery.Models
+@model ArtGallery.Models.ProductDTO
+@{
+    ViewBag.Title = "ProductDetail";
+    Layout = "~/Views/Shared/_Client.cshtml";
+}
+
+
+<div class="container py-5">
+
+
+    @if (Model != null)
+    {
+        
+            <div class="row">
+                <!-- LEFT IMAGE -->
+                <div class="col-md-5 text-center">
+                   
+                        <img src="@Url.Content(Model.Photo)" class="img-fluid product-img" alt="Product Image">
+                    
+                    </div>
+
+                <!-- RIGHT DETAILS -->
+                <div class="col-md-7">
+
+                    <h3 class="fw-bold text-danger">
+                      @Model.Title (By @Model.ArtistName)
+                    </h3>
+
+                    <p><strong>Size :</strong>@Model.Size</p>
+                    <p><strong>Dimension :</strong> 45 inches tall</p>
+                    <p><strong>Orientation :</strong> Landscape</p>
+                    <p><strong>Art Types :</strong>@Model.ArtTypeName</p>
+                    <p><strong>Art Medium :</strong>@Model.ArtMedium</p>
+                    <p><strong>Art Reference Number :</strong>@Model.Mobile</p>
+
+                    @*<button ></button>*@
+                    <a class="btn btn-success px-4 mt-3" href="@Url.Action("EnquiryForm","Enquiry",new {ProductId = Model.ProductId})">Enquiry</a>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <!-- DESCRIPTION SECTION -->
+            <div class="card">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    DESCRIPTION
+                </div>
+
+                <div class="card-body">
+                    <h5 class="fw-bold">@Model.Title</h5>
+
+                    <p>
+                       @Model.Description.
+                    </p>
+                </div>
+            </div>
+       
+    }
+
+</div>
+
